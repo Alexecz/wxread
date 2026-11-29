@@ -10,8 +10,11 @@ services:
       TZ: "Asia/Shanghai"
       # 若 .env 未设置 WXREAD_CURL_BASH，则从 curl.txt 读取
       WXREAD_CURL_FILE: /app/curl.txt
+      # 续期后的 cookie 保存在这里（含敏感信息，勿提交）
+      WXREAD_STATE_FILE: /app/data/state.json
     volumes:
       - ./curl.txt:/app/curl.txt:ro
+      - ./data:/app/data
     logging:
       driver: json-file
       options:

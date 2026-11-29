@@ -32,6 +32,10 @@ WXPUSHER_UIDS = [u.strip() for u in (os.getenv("WXPUSHER_UIDS") or "").split(","
 WXPUSHER_BASE_URL = (os.getenv("WXPUSHER_BASE_URL") or "https://wxpusher.zjiecode.com").rstrip("/")
 # 为 true 时只在失败/失效时推送，成功不打扰
 PUSH_ONLY_FAILURE = (os.getenv("PUSH_ONLY_FAILURE") or "").lower() in ("1", "true", "yes")
+# 续期得到的 cookie 保存位置（留空不保存），下次运行优先使用，相当于浏览器保存 Set-Cookie
+STATE_FILE = os.getenv("WXREAD_STATE_FILE") or ""
+# 登录凭证 wr_rt 使用满多少天时推送提醒（实测约 7 天失效），0 关闭
+COOKIE_WARN_DAYS = float(os.getenv("COOKIE_WARN_DAYS") or 6)
 # SeverChan推送时需填
 SERVERCHAN_SPT = "" or os.getenv("SERVERCHAN_SPT")
 
