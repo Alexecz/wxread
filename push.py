@@ -88,9 +88,9 @@ class PushNotification:
                     time.sleep(sleep_time)
         return False
 
-    def push_wxpusher_app(self, content, is_success, summary=None):
+    def push_wxpusher_app(self, content, is_success):
         """WxPusher 标准推送（appToken + UID），与米游社签到使用同一个应用。"""
-        summary = summary or f"微信读书-{'成功' if is_success else '失效/失败'}"
+        summary = f"微信读书-{'成功' if is_success else '失效/失败'}"
         payload = {
             "appToken": WXPUSHER_APP_TOKEN,
             "content": content[:40000],
@@ -140,7 +140,7 @@ class PushNotification:
         return False
 
 
-def push(content, method, is_success = True, summary = None):
+def push(content, method, is_success = True):
     notifier = PushNotification()
 
     if method in (None, ""):
@@ -155,7 +155,7 @@ def push(content, method, is_success = True, summary = None):
         return notifier.push_telegram(content, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID)
     if method == "wxpusher":
         if WXPUSHER_APP_TOKEN and WXPUSHER_UIDS:
-            return notifier.push_wxpusher_app(content, is_success, summary)
+            return notifier.push_wxpusher_app(content, is_success)
         return notifier.push_wxpusher(content, WXPUSHER_SPT)
     if method == "serverchan":
         return notifier.push_serverChan(content, SERVERCHAN_SPT, is_success)

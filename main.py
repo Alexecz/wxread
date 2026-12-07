@@ -9,7 +9,7 @@ import requests
 import urllib.parse
 from push import push
 from log_utils import setup_logging
-from config import data, headers, cookies, READ_SECONDS_RANGE, READ_INTERVAL_RANGE, PUSH_METHOD, PUSH_ONLY_FAILURE, STATE_FILE, COOKIE_WARN_DAYS, book, chapter
+from config import data, headers, cookies, READ_SECONDS_RANGE, READ_INTERVAL_RANGE, PUSH_METHOD, PUSH_ONLY_FAILURE, STATE_FILE, book, chapter
 
 
 # 加密盐及其它默认值
@@ -226,13 +226,6 @@ logging.info("阅读脚本已完成。")
 
 rt_age_days = (time.time() - state.get('rt_since', time.time())) / 86400
 logging.info(f"当前登录凭证已使用 {rt_age_days:.1f} 天。")
-if COOKIE_WARN_DAYS and rt_age_days >= COOKIE_WARN_DAYS:
-    push(
-        f"微信读书登录凭证已使用 {rt_age_days:.1f} 天，实测约 7 天失效。\n请尽快在网页版重新抓取 read 接口的 curl 并更新到服务器。",
-        PUSH_METHOD,
-        is_success=False,
-        summary="微信读书-Cookie 即将失效",
-    )
 
 if PUSH_ONLY_FAILURE:
     logging.info("PUSH_ONLY_FAILURE 已开启，成功不推送。")
